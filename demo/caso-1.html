@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo caso 1 — Rascunho mínimo | PayEvents</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="../assets/styles.css?v=4">
+  <link rel="stylesheet" href="demo.css?v=4">
+  <style>
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack > .note, .stack > .okbox, .stack > .grid-2, .stack > .grid-3, .stack > .checklist { margin: 0; }
+    .okbox { margin-top: 16px; }
+    .note { margin: 16px 0; }
+  </style>
+</head>
+<body data-caso="1">
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/logo.png" alt="PayEvents">
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Painel da empresa</div>
+        <span class="item active">Eventos</span>
+        <a href="../index.html?v=4">Voltar ao relatório</a>
+        <div class="nav-label">Outros casos</div>
+        <a href="caso-2.html?v=4">Caso 2 — Aguardando arte</a>
+        <a href="caso-3.html?v=4">Caso 3 — Aguardando venda</a>
+        <a href="caso-4.html?v=4">Caso 4 — Retomar e publicar</a>
+      </nav>
+    </aside>
+    <main class="main" id="app"></main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="demo.js?v=4"></script>
+</body>
+</html>

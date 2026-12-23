@@ -1,131 +1,233 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Páginas</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-        <style>
-            * { box-sizing: border-box; }
-            body {
-                margin: 0;
-                font-family: Inter, system-ui, sans-serif;
-                background: #f4f7fb;
-                color: #111c2a;
-            }
-            main {
-                max-width: 1120px;
-                margin: 0 auto;
-                padding: 32px 20px 48px;
-            }
-            h1 {
-                margin: 0 0 8px;
-                font-size: 28px;
-                line-height: 1.2;
-            }
-            .lead {
-                margin: 0 0 28px;
-                color: #4b5568;
-                font-size: 15px;
-            }
-            .grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 16px;
-            }
-            .card {
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                background: #fff;
-                border-radius: 14px;
-                overflow: hidden;
-                color: inherit;
-                border: 1px solid #e2e8f2;
-                box-shadow: 0 8px 24px rgba(17, 28, 42, 0.06);
-                transition: transform 0.15s ease, box-shadow 0.15s ease;
-            }
-            .card .cover {
-                position: absolute;
-                inset: 0;
-                z-index: 2;
-            }
-            .card:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 12px 28px rgba(17, 28, 42, 0.1);
-            }
-            .preview {
-                position: relative;
-                aspect-ratio: 16 / 10;
-                overflow: hidden;
-                background: #e8eef6;
-                pointer-events: none;
-            }
-            .preview iframe {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 400%;
-                height: 400%;
-                border: 0;
-                transform: scale(0.25);
-                transform-origin: top left;
-            }
-            .meta {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                padding: 12px 14px;
-            }
-            .meta strong {
-                font-size: 14px;
-            }
-            .meta span {
-                font-size: 12px;
-                color: #6b7280;
-            }
-        </style>
-    </head>
-    <body>
-        <main>
-            <h1>Páginas</h1>
-            <p class="lead">Escolha uma página para abrir.</p>
-            <div class="grid">
-                <article class="card">
-                    <div class="preview">
-                        <iframe src="jabatec01.html" title="Prévia da Jabatec 1" loading="lazy" tabindex="-1"></iframe>
-                    </div>
-                    <div class="meta">
-                        <strong>Jabatec 1</strong>
-                        <span>jabatec01.html</span>
-                    </div>
-                    <a class="cover" href="jabatec01.html" aria-label="Abrir Jabatec 1"></a>
-                </article>
-                <article class="card">
-                    <div class="preview">
-                        <iframe src="jabatec02.html" title="Prévia da Jabatec 2" loading="lazy" tabindex="-1"></iframe>
-                    </div>
-                    <div class="meta">
-                        <strong>Jabatec 2</strong>
-                        <span>jabatec02.html</span>
-                    </div>
-                    <a class="cover" href="jabatec02.html" aria-label="Abrir Jabatec 2"></a>
-                </article>
-                <article class="card">
-                    <div class="preview">
-                        <iframe src="jabatec03.html" title="Prévia da Jabatec 3" loading="lazy" tabindex="-1"></iframe>
-                    </div>
-                    <div class="meta">
-                        <strong>Jabatec 3</strong>
-                        <span>jabatec03.html</span>
-                    </div>
-                    <a class="cover" href="jabatec03.html" aria-label="Abrir Jabatec 3"></a>
-                </article>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposta — fluxo de criação de evento | PayEvents</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="assets/styles.css?v=4">
+  <style>
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack > .note, .stack > .okbox, .stack > .grid-2, .stack > .grid-3, .stack > .checklist { margin: 0; }
+    .okbox { margin-top: 16px; }
+    .note { margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/logo.png" alt="PayEvents">
+      </div>
+      <nav class="nav">
+        <div class="nav-label">Painel da empresa</div>
+        <span class="item">Eventos</span>
+        <a class="active" href="#inicio">Proposta PAY-005</a>
+        <a href="#regras">Regras que mudam</a>
+        <a href="#resumo">Página de resumo</a>
+        <a href="#demos">Demos dos casos</a>
+        <div class="nav-label">Demos</div>
+        <a href="demo/caso-1.html?v=4">Caso 1 — Rascunho mínimo</a>
+        <a href="demo/caso-2.html?v=4">Caso 2 — Aguardando arte</a>
+        <a href="demo/caso-3.html?v=4">Caso 3 — Aguardando venda</a>
+        <a href="demo/caso-4.html?v=4">Caso 4 — Retomar e publicar</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="inicio">
+        <div>
+          <p class="kicker">Governança / Desenvolvimento · 22 de dezembro de 2026</p>
+          <h1>Novo fluxo de criação de evento</h1>
+        </div>
+        <div class="pill">PAY-005 · proposta para a direção</div>
+      </header>
+
+      <section class="card">
+        <h2>Por que o fluxo precisa mudar</h2>
+        <p class="lead">A simplicidade era premissa da PayEvents. Hoje o organizador só consegue criar o rascunho depois de informar capa, descrição, datas e, mais adiante, lotes. Quem já tem nome, data e local fica bloqueado enquanto espera arte, preço, regulamento, modalidades ou kit.</p>
+        <div class="stack">
+          <div class="grid-3">
+            <div class="stat">
+              <strong>Criar ≠ publicar</strong>
+              <span>O evento nasce privado. A venda só abre depois da validação.</span>
             </div>
-        </main>
-        <script src="site-nav.js"></script>
-    </body>
+            <div class="stat">
+              <strong>Rascunho com o mínimo</strong>
+              <span>Nome, data da prova e estado bastam para salvar e sair.</span>
+            </div>
+            <div class="stat">
+              <strong>Configuração progressiva</strong>
+              <span>Cada bloco pode ser preenchido quando o dado existir, sem sequência rígida.</span>
+            </div>
+          </div>
+          <div class="note">Os campos do formulário permanecem os mesmos. Mudam a obrigatoriedade no rascunho, o momento da validação e o caminho de navegação. O preenchimento continua em páginas separadas; a conferência passa a acontecer numa página de resumo.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>O que o fluxo atual exige cedo demais</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Hoje</h3>
+            <ul>
+              <li>A etapa 1 só grava o rascunho com nome, data da prova, início da venda, estado, capa 4:5 e descrição.</li>
+              <li>A etapa 2 não avança sem categoria e opção de inscrição.</li>
+              <li>A etapa 5 e o Finalizar exigem pelo menos um lote, mesmo para manter rascunho.</li>
+              <li>O organizador precisa chegar com a prova quase pronta.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Proposta</h3>
+            <ul>
+              <li>Salvar rascunho com nome, data da prova e estado.</li>
+              <li>Capa, descrição, venda, modalidades, kit e lotes entram quando existirem.</li>
+              <li>Sair e retomar sem perda, com o rascunho no servidor.</li>
+              <li>Ver o evento inteiro numa página de resumo, com o que já foi informado e o que falta.</li>
+              <li>Publicar só depois de conferir o resumo, com as pendências explícitas.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Matriz: rascunho e publicação</h2>
+        <p class="lead">A matriz do cliente trata alguns itens como “conforme evento”. Esta proposta usa o mínimo operacional: sem capa, descrição, opção aberta e lote, o atleta não consegue se inscrever com uma página utilizável.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Informação</th>
+              <th>Rascunho</th>
+              <th>Publicação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Nome, data da prova e estado</td><td><span class="tag tag-req">Obrigatório</span></td><td><span class="tag tag-req">Obrigatório</span></td></tr>
+            <tr><td>Local a confirmar</td><td><span class="tag tag-ok">Permitido</span></td><td><span class="tag tag-ok">Permitido, com estado</span></td></tr>
+            <tr><td>Quando o evento aparece para venda</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-req">Obrigatório</span></td></tr>
+            <tr><td>Capa 4:5</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-req">Obrigatória</span></td></tr>
+            <tr><td>Descrição</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-req">Obrigatória</span></td></tr>
+            <tr><td>Miniatura, imagem da página, galeria, regulamento</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-opt">Opcional; formato continua valendo</span></td></tr>
+            <tr><td>Categoria e opção de inscrição</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-req">Pelo menos uma opção fora de rascunho</span></td></tr>
+            <tr><td>Lotes e preços</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-req">Lote válido por opção, sem sobreposição</span></td></tr>
+            <tr><td>Perguntas e kit</td><td><span class="tag tag-opt">Opcional</span></td><td><span class="tag tag-opt">Opcional</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="regras">
+        <h2>Regras que mudam no sistema</h2>
+        <p class="lead">Nenhum campo novo entra no cadastro. O que muda é o momento em que cada informação passa a ser obrigatória. Evento já publicado ou arquivado continua protegido: capa, descrição e data de venda não podem ser apagadas.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Situação</th>
+              <th>Hoje</th>
+              <th>Proposta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Criar o evento</td>
+              <td>O sistema só grava o rascunho se houver início da venda, descrição e capa, além de nome, data e estado.</td>
+              <td>Para criar o rascunho, bastam nome, data da prova e estado. Se a capa ou outro arquivo for enviado, as regras de formato continuam as mesmas.</td>
+            </tr>
+            <tr>
+              <td>Atualizar um rascunho</td>
+              <td>Ainda exige início da venda e descrição para salvar as informações gerais.</td>
+              <td>Enquanto o evento estiver em rascunho, descrição, capa e início da venda podem ficar em branco. Depois de publicado, esses dados não podem ser removidos.</td>
+            </tr>
+            <tr>
+              <td>Cadastrar provas e inscrições</td>
+              <td>O rascunho não avança sem pelo menos uma categoria.</td>
+              <td>No rascunho, essa parte pode ficar vazia. Se o organizador criar uma categoria, ela continua precisando de nome. Se criar uma opção de inscrição, as regras atuais dessa opção continuam valendo.</td>
+            </tr>
+            <tr>
+              <td>Encerrar o cadastro como rascunho</td>
+              <td>É preciso ter pelo menos um lote para avançar na etapa de preços e para finalizar.</td>
+              <td>O organizador pode guardar o rascunho sem lote. Se um lote for cadastrado, ele precisa estar completo.</td>
+            </tr>
+            <tr>
+              <td>Publicar o evento</td>
+              <td>A publicação já pede conteúdo, estado e modalidade. Lote e situação da opção hoje são conferidos principalmente na tela.</td>
+              <td>Para ir ao ar, o sistema passa a exigir data da prova, início da venda, capa, descrição, opção de inscrição aberta e lote em cada opção, sem dois preços no mesmo período. A conferência fica no próprio sistema, com a lista do que falta.</td>
+            </tr>
+            <tr>
+              <td>Publicar pela lista de eventos</td>
+              <td>O interruptor recusa evento incompleto.</td>
+              <td>A lista usa a mesma conferência do resumo e mostra as pendências.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="okbox">O cadastro já consegue guardar evento sem descrição e sem capa. O bloqueio atual está nas regras de preenchimento, não na capacidade de salvar o rascunho.</div>
+      </section>
+
+      <section class="card" id="resumo">
+        <h2>Por que existe uma página de resumo</h2>
+        <p class="lead">Separar o preenchimento em páginas ajuda a não sobrecarregar o organizador. Isso não substitui um lugar único para ver o evento inteiro. Sem esse lugar, a pessoa precisa reabrir cada etapa só para lembrar o que já cadastrou.</p>
+        <div class="grid-2">
+          <div>
+            <h3>O que continua em páginas separadas</h3>
+            <ul>
+              <li>Cada bloco pede um conjunto de informações por vez: identidade, página pública, provas, perguntas, kit e preços.</li>
+              <li>A tela fica mais curta e o organizador completa o que tiver em mãos naquele momento.</li>
+              <li>Os campos permanecem os mesmos. A página de resumo não cria cadastro novo.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>O que a página de resumo resolve</h3>
+            <ul>
+              <li>Ao retomar o rascunho, o organizador vê o que já foi informado e o que ainda falta.</li>
+              <li>Campo opcional em branco aparece como não informado, sem obrigar a abrir a etapa.</li>
+              <li>Cada bloco tem o botão Alterar. Depois de salvar, a pessoa volta ao resumo.</li>
+              <li>Publicar e manter como rascunho ficam nessa mesma página, depois da conferência.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">A página de resumo serve para ver, retomar e decidir. A edição continua na página de cada bloco. Assim o organizador confere o evento inteiro sem transformar o resumo num formulário longo.</div>
+      </section>
+
+      <section class="card">
+        <h2>O que permanece igual</h2>
+        <ul>
+          <li>Nomes, tipos e regras de formato dos campos.</li>
+          <li>Capa 4:5, até 500 KB, JPG ou PNG, quando o arquivo for enviado.</li>
+          <li>CEP com 8 dígitos e link do Google Maps, quando preenchidos.</li>
+          <li>Lotes da mesma opção sem sobreposição.</li>
+          <li>Questionário e kit opcionais, inclusive na publicação.</li>
+          <li>Rascunho invisível na inscrição pública. Despublicar preserva inscrições.</li>
+          <li>Evento arquivado não volta a rascunho.</li>
+        </ul>
+        <p class="footer-note">A cópia de evento, que hoje não traz lotes nem kit, fica como melhoria seguinte. Este material apresenta o fluxo à direção antes da implementação no sistema.</p>
+      </section>
+
+      <section class="card" id="demos">
+        <h2>Demos dos casos</h2>
+        <p class="lead">Cada demo percorre o fluxo proposto no visual do painel, com dados fictícios. Use os botões para abrir o caso.</p>
+        <div class="case-grid">
+          <article class="case-card">
+            <h3>Caso 1 — Rascunho mínimo</h3>
+            <p>O organizador tem só nome, data e estado. Salva e vê o resumo, com o restante marcado como não informado.</p>
+            <a class="btn btn-primary" href="demo/caso-1.html?v=4">Abrir demo do caso 1</a>
+          </article>
+          <article class="case-card">
+            <h3>Caso 2 — Aguardando arte</h3>
+            <p>O rascunho existe sem capa nem descrição. O resumo mostra esses campos vazios e a publicação é bloqueada com a lista do que falta.</p>
+            <a class="btn btn-primary" href="demo/caso-2.html?v=4">Abrir demo do caso 2</a>
+          </article>
+          <article class="case-card">
+            <h3>Caso 3 — Aguardando venda</h3>
+            <p>Identidade e provas estão prontas, mas ainda não há lote. O resumo mostra o conteúdo já preenchido e a pendência de preço.</p>
+            <a class="btn btn-primary" href="demo/caso-3.html?v=4">Abrir demo do caso 3</a>
+          </article>
+          <article class="case-card">
+            <h3>Caso 4 — Retomar e publicar</h3>
+            <p>O organizador reabre o rascunho, completa o que falta, confere o resumo e publica o evento.</p>
+            <a class="btn btn-primary" href="demo/caso-4.html?v=4">Abrir demo do caso 4</a>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
 </html>
